@@ -1,0 +1,521 @@
+{
+  "info": {
+    "_postman_id": "5997f31d-0dd5-4651-8209-a6aeb326fee7",
+    "name": "Restful-Booker-QA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52923600",
+    "_collection_link": "https://go.postman.co/collection/52923600-5997f31d-0dd5-4651-8209-a6aeb326fee7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Crear Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "//1. Status code\r",
+              "pm.test(\"Status code es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "//2. Tiempo de respuesta\r",
+              "pm.test(\"Tiempo de respuesta menor a 2000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "// 3. Estructura, campo obligatorio y manejo de error\r",
+              "var jsonData = pm.response.json();\r",
+              "pm.test(\"Estructura válida y campo obligatorio token presente\", function () {\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "    pm.expect(jsonData).to.have.property(\"token\");\r",
+              "    pm.expect(jsonData.token).to.be.a(\"string\").and.not.be.empty;\r",
+              "    pm.expect(jsonData).to.not.have.property(\"reason\");\r",
+              "});\r",
+              "//4. Guardar token para las siguientes peticiones\r",
+              "pm.collectionVariables.set(\"token\", jsonData.token);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\" : \"admin\",\r\n    \"password\" : \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/auth",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "auth"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Reserva",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//1. status code\r",
+              "pm.test(\"Status code es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "//2. Timepo de respuesta\r",
+              "pm.test(\"Tiempo de respuesta menor a 2000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "\r",
+              "var jsonData = pm.response.json();\r",
+              "//3. Estructura de la respuesta y campos obligatorios\r",
+              "pm.test(\"Valida estructura y campos obligatorios de la reserva\", function () {\r",
+              "    pm.expect(jsonData).to.have.property(\"bookingid\").that.is.a(\"number\");\r",
+              "    pm.expect(jsonData).to.have.property(\"booking\").that.is.an(\"object\");\r",
+              "    pm.expect(jsonData.booking).to.have.all.keys(\r",
+              "        \"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"\r",
+              "    );\r",
+              "    pm.expect(jsonData.booking.bookingdates).to.have.all.keys(\"checkin\", \"checkout\");\r",
+              "});\r",
+              "\r",
+              "// 4. Datos enviados vs. recibidos\r",
+              "pm.test(\"Datos recibidos coinciden con los enviados\", function () {\r",
+              "    pm.expect(jsonData.booking.firstname).to.eql(\"Andrea\");\r",
+              "    pm.expect(jsonData.booking.lastname).to.eql(\"Chaparro\");\r",
+              "    pm.expect(jsonData.booking.totalprice).to.eql(250000);\r",
+              "    pm.expect(jsonData.booking.depositpaid).to.eql(true);\r",
+              "    pm.expect(jsonData.booking.bookingdates.checkin).to.eql(\"2026-12-01\");\r",
+              "    pm.expect(jsonData.booking.bookingdates.checkout).to.eql(\"2026-12-05\");\r",
+              "});\r",
+              "\r",
+              "pm.collectionVariables.set(\"bookingid\", jsonData.bookingid);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"Andrea\",\r\n    \"lastname\" : \"Chaparro\",\r\n    \"totalprice\" : 250000,\r\n    \"depositpaid\" : true,\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"2026-12-01\",\r\n        \"checkout\" : \"2026-12-05\"\r\n    },\r\n    \"additionalneeds\" : \"Desayuno incluido\"\r\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/booking",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Reserva",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "//1. Status code\r",
+              "pm.test(\"Status code es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "//2. Tiempo de repsuesta\r",
+              "pm.test(\"Tiempo de respuesta menor a 2000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "\r",
+              "var jsonData = pm.response.json();\r",
+              "//3. Estructura de la respuesta y campos obligatorios\r",
+              "pm.test(\"Estructura válida y campos obligatorios presentes\", function () {\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "    pm.expect(jsonData).to.have.all.keys(\r",
+              "        \"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"\r",
+              "    );\r",
+              "    pm.expect(jsonData.bookingdates).to.have.all.keys(\"checkin\", \"checkout\");\r",
+              "});\r",
+              "\r",
+              "//4. Datos recibidos coinciden con los creados\r",
+              "pm.test(\"Los datos consultados coinciden con la reserva creada\", function () {\r",
+              "    pm.expect(jsonData.firstname).to.eql(\"Andrea\");\r",
+              "    pm.expect(jsonData.lastname).to.eql(\"Chaparro\");\r",
+              "    pm.expect(jsonData.totalprice).to.eql(250000);\r",
+              "    pm.expect(jsonData.depositpaid).to.eql(true);\r",
+              "});\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/booking/{{bookingid}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingid}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar Reserva",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "//1. Status code\r",
+              "pm.test(\"Status code es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "//2. Tiempo de respuesta\r",
+              "pm.test(\"Tiempo de respuesta menor a 2000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "var jsonData = pm.response.json();\r",
+              "// 3. Estructura y campos obligatorios\r",
+              "pm.test(\"Estructura válida y campos obligatorios presentes tras actualizar\", function () {\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "    pm.expect(jsonData).to.have.all.keys(\r",
+              "        \"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"\r",
+              "    );\r",
+              "    pm.expect(jsonData.bookingdates).to.have.all.keys(\"checkin\", \"checkout\");\r",
+              "});\r",
+              "// 4. Datos enviados en el PUT vs. recibidos\r",
+              "pm.test(\"Datos actualizados correctamente\", function () {\r",
+              "    pm.expect(jsonData.firstname).to.eql(\"Andrea Stefania\");\r",
+              "    pm.expect(jsonData.lastname).to.eql(\"Chaparro Monsalve\");\r",
+              "    pm.expect(jsonData.totalprice).to.eql(300000);\r",
+              "    pm.expect(jsonData.additionalneeds).to.eql(\"Cena incluida\");\r",
+              "});\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Basic",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"Andrea Stefania\",\r\n    \"lastname\" : \"Chaparro Monsalve\",\r\n    \"totalprice\" : 300000,\r\n    \"depositpaid\" : true,\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"2026-12-01\",\r\n        \"checkout\" : \"2026-12-05\"\r\n    },\r\n    \"additionalneeds\" : \"Cena incluida\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/booking/{{bookingid}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingid}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Validar Actualizacion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//1. Status code\r",
+              "pm.test(\"Status code es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "//2. Tiempo de respuesta\r",
+              "pm.test(\"Tiempo de respuesta menor a 2000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "var jsonData = pm.response.json();\r",
+              "// 3. Estructura y campos obligatorios\r",
+              "pm.test(\"Estructura válida y campos obligatorios presentes tras actualizar\", function () {\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "    pm.expect(jsonData).to.have.all.keys(\r",
+              "        \"firstname\", \"lastname\", \"totalprice\", \"depositpaid\", \"bookingdates\", \"additionalneeds\"\r",
+              "    );\r",
+              "    pm.expect(jsonData.bookingdates).to.have.all.keys(\"checkin\", \"checkout\");\r",
+              "});\r",
+              "// 4. Datos enviados en el PUT vs. recibidos\r",
+              "pm.test(\"Datos actualizados correctamente\", function () {\r",
+              "    pm.expect(jsonData.firstname).to.eql(\"Andrea Stefania\");\r",
+              "    pm.expect(jsonData.lastname).to.eql(\"Chaparro Monsalve\");\r",
+              "    pm.expect(jsonData.totalprice).to.eql(300000);\r",
+              "    pm.expect(jsonData.additionalneeds).to.eql(\"Cena incluida\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/booking/{{bookingid}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingid}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Reserva",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// 1. Status code (Restful Booker retorna 201 Created al eliminar)\r",
+              "pm.test(\"Status code es 201 Created tras eliminar\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "// 2. Tiempo de respuesta\r",
+              "pm.test(\"Tiempo de respuesta menor a 2000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "\r",
+              "// 3. Cuerpo de respuesta esperado\r",
+              "pm.test(\"Respuesta confirma eliminación\", function () {\r",
+              "    pm.expect(pm.response.text()).to.include(\"Created\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Basic",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{base_url}}/booking/{{bookingid}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingid}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Validar Reserva Eliminada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "//1.Status code (Manejo de error 404 al consultar registro eliminado)\r",
+              "pm.test(\"Status code es 404 Not Found tras eliminar\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});\r",
+              "// 2. Tiempo de respuesta\r",
+              "pm.test(\"Tiempo de respuesta menor a 2000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "\r",
+              "// 3. Mensaje de error controlado sin exponer trazas internas\r",
+              "pm.test(\"Mensaje de error controlado 'Not Found'\", function () {\r",
+              "    pm.expect(pm.response.text()).to.eql(\"Not Found\");\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/booking/{{bookingid}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingid}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "bookingid",
+      "value": ""
+    }
+  ]
+}
