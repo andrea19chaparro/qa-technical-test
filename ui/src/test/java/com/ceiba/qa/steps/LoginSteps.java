@@ -34,7 +34,7 @@ public class LoginSteps {
     @Then("Se verifica que el titulo sea {string}")
     public void verificarTitulo(String tituloEsperado) {
         String tituloActual = loginPage.getTitle();
-        logger.info("Validando titulo. Esperado: '{}'  | Actual: '{}'", tituloEsperado, tituloActual);
+        logger.info("Verificando titulo. Esperado: '{}'  | Actual: '{}'", tituloEsperado, tituloActual);
         Assertions.assertEquals(tituloEsperado, tituloActual);
     }
 

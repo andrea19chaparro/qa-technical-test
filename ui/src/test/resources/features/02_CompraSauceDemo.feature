@@ -13,3 +13,5 @@ Feature: Flujos de compra y carrito en SauceDemo
     Then El contador del carrito debe mostrar "2"
     When Se procede al checkout con nombre "Andrea", apellido "Chaparro" y codigo postal "150680"
     Then Se verifica que la suma de subtotal e impuesto sea igual al total
+    When Se finaliza la compra
+    Then Se verifica el mensaje de confirmacion "Thank you for your order!"

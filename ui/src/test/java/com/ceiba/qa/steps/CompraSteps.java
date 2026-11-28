@@ -30,7 +30,7 @@ public class CompraSteps {
     @Then("Se verifica que los productos esten ordenados de menor a mayor precio")
     public void verificarOrdenMenorMayor() {
         List<Double> precios = inventoryPage.getAllProductPrices();
-        logger.info("Validando orden ascendente de precios: {}", precios);
+        logger.info("Verificando orden ascendente de precios: {}", precios);
         for (int i = 0; i < precios.size() - 1; i++) {
             Assertions.assertTrue(precios.get(i) <= precios.get(i + 1), "El catalogo no esta ordenado ascendentemente: " + precios.get(i) + " > " + precios.get(i + 1));
         }
@@ -46,7 +46,7 @@ public class CompraSteps {
     @Then("El contador del carrito debe mostrar {string}")
     public void verificarContadorCarrito(String cantidadEsperada) {
         String cantidadActual = inventoryPage.getCartBadgeText();
-        logger.info("Validando contador del carrito. Esperado: {} | Actual: {}", cantidadEsperada, cantidadActual);
+        logger.info("Verificando contador del carrito. Esperado: {} | Actual: {}", cantidadEsperada, cantidadActual);
         Assertions.assertEquals(cantidadEsperada, cantidadActual);
     }
 
@@ -76,9 +76,25 @@ public class CompraSteps {
         BigDecimal totalCalculado = subtotal.add(impuesto);
         BigDecimal totalPantalla = checkoutPage.getTotal();
 
-        logger.info("Validando formula: Subtotal (${}) + Impuesto (${}) = Calculado (${}) | Pantalla (${})",
+        logger.info("Verificando formula: Subtotal (${}) + Impuesto (${}) = Calculado (${}) | Pantalla (${})",
                 subtotal, impuesto, totalCalculado, totalPantalla);
         Assertions.assertEquals(totalPantalla, totalCalculado,
                 "La suma de subtotal e impuesto no coincide con el total mostrado");
+    }
+
+    @When("Se finaliza la compra")
+    public void finalizarCompra() {
+        checkoutPage = new CheckoutPage(DriverManager.getDriver());
+        logger.info("Finalizando la orden de compra");
+        checkoutPage.clickFinish();
+    }
+
+    @Then("Se verifica el mensaje de confirmacion {string}")
+    public void verificarConfirmacionCompra(String mensajeEsperado) {
+        checkoutPage = new CheckoutPage(DriverManager.getDriver());
+        String mensajeActual = checkoutPage.getConfirmationMessage();
+        logger.info("Verificando confirmacion de compra. Esperado: '{}' | Actual: '{}'",
+                mensajeEsperado, mensajeActual);
+        Assertions.assertEquals(mensajeEsperado, mensajeActual);
     }
 }

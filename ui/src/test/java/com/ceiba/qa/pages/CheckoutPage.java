@@ -10,6 +10,7 @@ import java.math.RoundingMode;
 import java.time.Duration;
 
 public class CheckoutPage {
+    // Atributos driver para usar webdriver en selenium y wait para esperas explicitas
     private WebDriver driver;
     private WebDriverWait wait;
 
@@ -24,6 +25,11 @@ public class CheckoutPage {
     private By taxLabel = By.className("summary_tax_label");
     private By totalLabel = By.className("summary_total_label");
 
+    // Localizadores de finalizacion de compra
+    private By finishButton = By.id("finish");
+    private By confirmationHeader = By.className("complete-header");
+
+    //Constructor para driver y wait
     public CheckoutPage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -57,5 +63,13 @@ public class CheckoutPage {
     private BigDecimal extractAmount(String labelText) {
         String numericPart = labelText.substring(labelText.indexOf("$") + 1).trim();
         return new BigDecimal(numericPart).setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public void clickFinish() {
+        wait.until(ExpectedConditions.elementToBeClickable(finishButton)).click();
+    }
+
+    public String getConfirmationMessage() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(confirmationHeader)).getText().trim();
     }
 }
