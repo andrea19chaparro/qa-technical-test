@@ -7,3 +7,5 @@ Feature: Gestion dinamica del carrito y validaciones en checkout
   Scenario: Agregar 3 productos, eliminar el de mayor precio y validar error en checkout
     When Se agregan 3 productos diferentes al carrito
     Then El contador del carrito debe mostrar "3"
+    When Se elimina del carrito el producto de mayor precio
+    Then El contador del carrito debe mostrar "2"

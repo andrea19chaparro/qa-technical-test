@@ -105,4 +105,12 @@ public class CompraSteps {
         inventoryPage.addDifferentProducts(cantidad);
 
     }
+
+    @When("Se elimina del carrito el producto de mayor precio")
+    public void elimnarProductoMayorPrecioDelCarrito() {
+        cartPage = new CartPage(DriverManager.getDriver());
+        cartPage.openCart();
+        double precioEliminado = cartPage.removeMostExpensiveProductFromCart();
+        logger.info("Producto de mayor precio eliminado del carrito: ${}", precioEliminado);
+    }
 }

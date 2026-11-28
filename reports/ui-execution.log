@@ -1,20 +1,22 @@
-2026-11-28 16:16:03 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 16:16:12 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 16:16:14 [INFO ] - Verificando titulo. Esperado: 'Products'  | Actual: 'Products'
-2026-11-28 16:16:16 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 16:16:20 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 16:16:23 [INFO ] - Ordenando el catalogo por: Price (low to high)
-2026-11-28 16:16:25 [INFO ] - Verificando orden ascendente de precios: [7.99, 9.99, 15.99, 15.99, 29.99, 49.99]
-2026-11-28 16:16:27 [INFO ] - Producto de menor precio agregado al carrito: $7.99
-2026-11-28 16:16:29 [INFO ] - Verificando contador del carrito. Esperado: 1 | Actual: 1
-2026-11-28 16:16:30 [INFO ] - Producto de mayor precio agregado al carrito: $49.99
-2026-11-28 16:16:32 [INFO ] - Verificando contador del carrito. Esperado: 2 | Actual: 2
-2026-11-28 16:16:32 [INFO ] - Ingresando al carrito y avanzando a checkout
-2026-11-28 16:16:33 [INFO ] - Completando datos de checkout: Andrea Chaparro - CP: 150680
-2026-11-28 16:16:34 [INFO ] - Verificando formula: Subtotal ($57.98) + Impuesto ($4.64) = Calculado ($62.62) | Pantalla ($62.62)
-2026-11-28 16:16:35 [INFO ] - Finalizando la orden de compra
-2026-11-28 16:16:35 [INFO ] - Verificando confirmacion de compra. Esperado: 'Thank you for your order!' | Actual: 'Thank you for your order!'
-2026-11-28 16:16:37 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 16:16:41 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 16:16:43 [INFO ] - Agregando 3 productos diferentes al carrito
-2026-11-28 16:16:45 [INFO ] - Verificando contador del carrito. Esperado: 3 | Actual: 3
+2026-11-28 16:40:11 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 16:40:17 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 16:40:20 [INFO ] - Verificando titulo. Esperado: 'Products'  | Actual: 'Products'
+2026-11-28 16:40:22 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 16:40:26 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 16:40:29 [INFO ] - Ordenando el catalogo por: Price (low to high)
+2026-11-28 16:40:31 [INFO ] - Verificando orden ascendente de precios: [7.99, 9.99, 15.99, 15.99, 29.99, 49.99]
+2026-11-28 16:40:33 [INFO ] - Producto de menor precio agregado al carrito: $7.99
+2026-11-28 16:40:34 [INFO ] - Verificando contador del carrito. Esperado: 1 | Actual: 1
+2026-11-28 16:40:36 [INFO ] - Producto de mayor precio agregado al carrito: $49.99
+2026-11-28 16:40:37 [INFO ] - Verificando contador del carrito. Esperado: 2 | Actual: 2
+2026-11-28 16:40:38 [INFO ] - Ingresando al carrito y avanzando a checkout
+2026-11-28 16:40:39 [INFO ] - Completando datos de checkout: Andrea Chaparro - CP: 150680
+2026-11-28 16:40:40 [INFO ] - Verificando formula: Subtotal ($57.98) + Impuesto ($4.64) = Calculado ($62.62) | Pantalla ($62.62)
+2026-11-28 16:40:41 [INFO ] - Finalizando la orden de compra
+2026-11-28 16:40:42 [INFO ] - Verificando confirmacion de compra. Esperado: 'Thank you for your order!' | Actual: 'Thank you for your order!'
+2026-11-28 16:40:44 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 16:40:48 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 16:40:50 [INFO ] - Agregando 3 productos diferentes al carrito
+2026-11-28 16:40:51 [INFO ] - Verificando contador del carrito. Esperado: 3 | Actual: 3
+2026-11-28 16:40:53 [INFO ] - Producto de mayor precio eliminado del carrito: $29.99
+2026-11-28 16:40:54 [INFO ] - Verificando contador del carrito. Esperado: 2 | Actual: 2
