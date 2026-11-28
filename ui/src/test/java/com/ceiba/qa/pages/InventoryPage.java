@@ -87,5 +87,20 @@ public class InventoryPage {
         return maxPrice;
     }
 
+    public void addDifferentProducts(int quantity) {
+        List<WebElement> items = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(inventoryItems));
+        int added = 0;
+        for (WebElement item : items) {
+            WebElement button = item.findElement(addToCartButton);
+            if (button.getText().equalsIgnoreCase("Add to cart")) {
+                button.click();
+                added++;
+                if (added == quantity) {
+                    break;
+                }
+            }
+        }
+    }
+
 
 }

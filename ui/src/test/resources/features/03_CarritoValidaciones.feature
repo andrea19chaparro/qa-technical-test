@@ -1,0 +1,9 @@
+Feature: Gestion dinamica del carrito y validaciones en checkout
+
+  Background: Usuario autenticado en el catalogo
+    Given Se navega a la pagina de login
+    When Se inicia sesion con las credenciales estandar
+
+  Scenario: Agregar 3 productos, eliminar el de mayor precio y validar error en checkout
+    When Se agregan 3 productos diferentes al carrito
+    Then El contador del carrito debe mostrar "3"

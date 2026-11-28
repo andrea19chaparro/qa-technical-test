@@ -97,4 +97,12 @@ public class CompraSteps {
                 mensajeEsperado, mensajeActual);
         Assertions.assertEquals(mensajeEsperado, mensajeActual);
     }
+
+    @When("Se agregan {int} productos diferentes al carrito")
+    public void agregarProductosDiferentes(int cantidad) {
+        inventoryPage = new InventoryPage(DriverManager.getDriver());
+        logger.info("Agregando {} productos diferentes al carrito", cantidad);
+        inventoryPage.addDifferentProducts(cantidad);
+
+    }
 }
