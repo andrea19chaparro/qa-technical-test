@@ -1,7 +1,9 @@
-2026-11-28 10:58:59 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 10:59:03 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 10:59:03 [INFO ] - Validando titulo. Esperado: 'Products'  | Actual: 'Products'
-2026-11-28 10:59:05 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 10:59:07 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 10:59:08 [INFO ] - Ordenando el catalogo por: Price (low to high)
-2026-11-28 10:59:08 [INFO ] - Validando orden ascendente de precios: [7.99, 9.99, 15.99, 15.99, 29.99, 49.99]
+2026-11-28 11:45:41 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 11:45:45 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 11:45:46 [INFO ] - Validando titulo. Esperado: 'Products'  | Actual: 'Products'
+2026-11-28 11:45:48 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 11:45:51 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 11:45:52 [INFO ] - Ordenando el catalogo por: Price (low to high)
+2026-11-28 11:45:53 [INFO ] - Validando orden ascendente de precios: [7.99, 9.99, 15.99, 15.99, 29.99, 49.99]
+2026-11-28 11:45:53 [INFO ] - Producto de menor precio agregado al carrito: $7.99
+2026-11-28 11:45:53 [INFO ] - Validando contador del carrito. Esperado: 1 | Actual: 1

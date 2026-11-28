@@ -30,4 +30,18 @@ public class CompraSteps {
             Assertions.assertTrue(precios.get(i) <= precios.get(i + 1), "El catalogo no esta ordenado ascendentemente: " + precios.get(i) + " > " + precios.get(i + 1));
         }
     }
+
+    @When("Se agrega al carrito el producto de menor precio")
+    public void agregarProductoMenorPrecio() {
+        double precioMenor = inventoryPage.addCheapestProduct();
+        logger.info("Producto de menor precio agregado al carrito: ${}", precioMenor);
+
+    }
+
+    @Then("El contador del carrito debe mostrar {string}")
+    public void verificarContadorCarrito(String cantidadEsperada) {
+        String cantidadActual = inventoryPage.getCartBadgeText();
+        logger.info("Validando contador del carrito. Esperado: {} | Actual: {}", cantidadEsperada, cantidadActual);
+        Assertions.assertEquals(cantidadEsperada, cantidadActual);
+    }
 }
