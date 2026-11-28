@@ -44,4 +44,10 @@ public class CompraSteps {
         logger.info("Validando contador del carrito. Esperado: {} | Actual: {}", cantidadEsperada, cantidadActual);
         Assertions.assertEquals(cantidadEsperada, cantidadActual);
     }
+
+    @When("Se agrega al carrito el producto de mayor precio")
+    public void agregarProductoMayorPrecio() {
+        double precioMayor = inventoryPage.addMostExpensiveProduct();
+        logger.info("Producto de mayor precio agregado al carrito: ${}", precioMayor);
+    }
 }

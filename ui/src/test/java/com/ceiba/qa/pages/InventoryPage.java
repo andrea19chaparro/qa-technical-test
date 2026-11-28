@@ -69,5 +69,23 @@ public class InventoryPage {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(cartBadge)).getText().trim();
     }
 
+    public double addMostExpensiveProduct() {
+        List<WebElement> items = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(inventoryItems));
+        WebElement mostExpensiveItem = null;
+        double maxPrice = Double.MIN_VALUE;
+
+        for (WebElement item : items) {
+            double price = parsePrice(item.findElement(itemPrice).getText());
+            if (price > maxPrice) {
+                maxPrice = price;
+                mostExpensiveItem = item;
+            }
+        }
+        if (mostExpensiveItem != null) {
+            mostExpensiveItem.findElement(addToCartButton).click();
+        }
+        return maxPrice;
+    }
+
 
 }

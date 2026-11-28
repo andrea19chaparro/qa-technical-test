@@ -9,3 +9,5 @@ Feature: Flujos de compra y carrito en SauceDemo
     Then Se verifica que los productos esten ordenados de menor a mayor precio
     When Se agrega al carrito el producto de menor precio
     Then El contador del carrito debe mostrar "1"
+    When Se agrega al carrito el producto de mayor precio
+    Then El contador del carrito debe mostrar "2"
