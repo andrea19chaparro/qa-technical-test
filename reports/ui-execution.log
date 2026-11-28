@@ -1,11 +1,13 @@
-2026-11-28 12:07:38 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 12:07:43 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 12:07:44 [INFO ] - Validando titulo. Esperado: 'Products'  | Actual: 'Products'
-2026-11-28 12:07:45 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 12:07:47 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 12:07:48 [INFO ] - Ordenando el catalogo por: Price (low to high)
-2026-11-28 12:07:48 [INFO ] - Validando orden ascendente de precios: [7.99, 9.99, 15.99, 15.99, 29.99, 49.99]
-2026-11-28 12:07:49 [INFO ] - Producto de menor precio agregado al carrito: $7.99
-2026-11-28 12:07:49 [INFO ] - Validando contador del carrito. Esperado: 1 | Actual: 1
-2026-11-28 12:07:49 [INFO ] - Producto de mayor precio agregado al carrito: $49.99
-2026-11-28 12:07:49 [INFO ] - Validando contador del carrito. Esperado: 2 | Actual: 2
+2026-11-28 12:50:39 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 12:50:43 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 12:50:43 [INFO ] - Validando titulo. Esperado: 'Products'  | Actual: 'Products'
+2026-11-28 12:50:45 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 12:50:47 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 12:50:48 [INFO ] - Ordenando el catalogo por: Price (low to high)
+2026-11-28 12:50:48 [INFO ] - Validando orden ascendente de precios: [7.99, 9.99, 15.99, 15.99, 29.99, 49.99]
+2026-11-28 12:50:49 [INFO ] - Producto de menor precio agregado al carrito: $7.99
+2026-11-28 12:50:49 [INFO ] - Validando contador del carrito. Esperado: 1 | Actual: 1
+2026-11-28 12:50:49 [INFO ] - Producto de mayor precio agregado al carrito: $49.99
+2026-11-28 12:50:49 [INFO ] - Validando contador del carrito. Esperado: 2 | Actual: 2
+2026-11-28 12:50:49 [INFO ] - Ingresando al carrito y avanzando a checkout
+2026-11-28 12:50:49 [INFO ] - Completando datos de checkout: Andrea Chaparro - CP: 150680

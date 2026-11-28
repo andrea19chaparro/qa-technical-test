@@ -1,5 +1,7 @@
 package com.ceiba.qa.steps;
 
+import com.ceiba.qa.pages.CartPage;
+import com.ceiba.qa.pages.CheckoutPage;
 import com.ceiba.qa.pages.InventoryPage;
 import com.ceiba.qa.utils.DriverManager;
 import io.cucumber.java.en.Then;
@@ -13,6 +15,8 @@ import java.util.List;
 public class CompraSteps {
     private static final Logger logger = LogManager.getLogger(CompraSteps.class);
     private InventoryPage inventoryPage;
+    private CheckoutPage checkoutPage;
+    private CartPage cartPage;
 
     @When("Se ordena el catalogo por {string}")
     public void ordenarCatalogo(String criterioOrden) {
@@ -49,5 +53,17 @@ public class CompraSteps {
     public void agregarProductoMayorPrecio() {
         double precioMayor = inventoryPage.addMostExpensiveProduct();
         logger.info("Producto de mayor precio agregado al carrito: ${}", precioMayor);
+    }
+
+    @When("Se procede al checkout con nombre {string}, apellido {string} y codigo postal {string}")
+    public void ProcederCheckout(String nombre, String apellido, String codigoPostal) {
+        cartPage = new CartPage(DriverManager.getDriver());
+        checkoutPage = new CheckoutPage(DriverManager.getDriver());
+        logger.info("Ingresando al carrito y avanzando a checkout");
+        cartPage.openCart();
+        cartPage.clickCheckout();
+        logger.info("Completando datos de checkout: {} {} - CP: {}", nombre, apellido, codigoPostal);
+        checkoutPage.fillCustomerInformation(nombre, apellido, codigoPostal);
+        checkoutPage.clickContinue();
     }
 }
