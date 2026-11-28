@@ -1,0 +1,9 @@
+Feature: Flujos de compra y carrito en SauceDemo
+
+  Background: Usuario autenticado en el catalogo
+    Given Se navega a la pagina de login
+    When Se inicia sesion con las credenciales estandar
+
+  Scenario: Seleccion dinamica por precio y validacion de compra
+    When Se ordena el catalogo por "Price (low to high)"
+    Then Se verifica que los productos esten ordenados de menor a mayor precio
