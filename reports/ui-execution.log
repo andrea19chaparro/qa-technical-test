@@ -1,13 +1,14 @@
-2026-11-28 12:50:39 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 12:50:43 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 12:50:43 [INFO ] - Validando titulo. Esperado: 'Products'  | Actual: 'Products'
-2026-11-28 12:50:45 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 12:50:47 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 12:50:48 [INFO ] - Ordenando el catalogo por: Price (low to high)
-2026-11-28 12:50:48 [INFO ] - Validando orden ascendente de precios: [7.99, 9.99, 15.99, 15.99, 29.99, 49.99]
-2026-11-28 12:50:49 [INFO ] - Producto de menor precio agregado al carrito: $7.99
-2026-11-28 12:50:49 [INFO ] - Validando contador del carrito. Esperado: 1 | Actual: 1
-2026-11-28 12:50:49 [INFO ] - Producto de mayor precio agregado al carrito: $49.99
-2026-11-28 12:50:49 [INFO ] - Validando contador del carrito. Esperado: 2 | Actual: 2
-2026-11-28 12:50:49 [INFO ] - Ingresando al carrito y avanzando a checkout
-2026-11-28 12:50:49 [INFO ] - Completando datos de checkout: Andrea Chaparro - CP: 150680
+2026-11-28 14:50:02 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 14:50:05 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 14:50:06 [INFO ] - Validando titulo. Esperado: 'Products'  | Actual: 'Products'
+2026-11-28 14:50:07 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 14:50:09 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 14:50:09 [INFO ] - Ordenando el catalogo por: Price (low to high)
+2026-11-28 14:50:10 [INFO ] - Validando orden ascendente de precios: [7.99, 9.99, 15.99, 15.99, 29.99, 49.99]
+2026-11-28 14:50:10 [INFO ] - Producto de menor precio agregado al carrito: $7.99
+2026-11-28 14:50:10 [INFO ] - Validando contador del carrito. Esperado: 1 | Actual: 1
+2026-11-28 14:50:11 [INFO ] - Producto de mayor precio agregado al carrito: $49.99
+2026-11-28 14:50:11 [INFO ] - Validando contador del carrito. Esperado: 2 | Actual: 2
+2026-11-28 14:50:11 [INFO ] - Ingresando al carrito y avanzando a checkout
+2026-11-28 14:50:11 [INFO ] - Completando datos de checkout: Andrea Chaparro - CP: 150680
+2026-11-28 14:50:11 [INFO ] - Validando formula: Subtotal ($57.98) + Impuesto ($4.64) = Calculado ($62.62) | Pantalla ($62.62)

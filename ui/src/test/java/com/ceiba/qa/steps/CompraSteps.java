@@ -10,6 +10,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Assertions;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class CompraSteps {
@@ -65,5 +66,19 @@ public class CompraSteps {
         logger.info("Completando datos de checkout: {} {} - CP: {}", nombre, apellido, codigoPostal);
         checkoutPage.fillCustomerInformation(nombre, apellido, codigoPostal);
         checkoutPage.clickContinue();
+    }
+
+    @Then("Se verifica que la suma de subtotal e impuesto sea igual al total")
+    public void verificarFormulaTotal() {
+        checkoutPage = new CheckoutPage(DriverManager.getDriver());
+        BigDecimal subtotal = checkoutPage.getSubtotal();
+        BigDecimal impuesto = checkoutPage.getTax();
+        BigDecimal totalCalculado = subtotal.add(impuesto);
+        BigDecimal totalPantalla = checkoutPage.getTotal();
+
+        logger.info("Validando formula: Subtotal (${}) + Impuesto (${}) = Calculado (${}) | Pantalla (${})",
+                subtotal, impuesto, totalCalculado, totalPantalla);
+        Assertions.assertEquals(totalPantalla, totalCalculado,
+                "La suma de subtotal e impuesto no coincide con el total mostrado");
     }
 }

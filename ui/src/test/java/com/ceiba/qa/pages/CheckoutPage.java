@@ -5,6 +5,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Duration;
 
 public class CheckoutPage {
@@ -16,6 +18,11 @@ public class CheckoutPage {
     private By lastNameInput = By.id("last-name");
     private By postalCodeInput = By.id("postal-code");
     private By continueButton = By.id("continue");
+
+    // Localizadores del resumen de precios (Checkout: Overview)
+    private By subtotalLabel = By.className("summary_subtotal_label");
+    private By taxLabel = By.className("summary_tax_label");
+    private By totalLabel = By.className("summary_total_label");
 
     public CheckoutPage(WebDriver driver) {
         this.driver = driver;
@@ -30,5 +37,25 @@ public class CheckoutPage {
 
     public void clickContinue() {
         wait.until(ExpectedConditions.elementToBeClickable(continueButton)).click();
+    }
+
+    public BigDecimal getSubtotal() {
+        String text = wait.until(ExpectedConditions.visibilityOfElementLocated(subtotalLabel)).getText();
+        return extractAmount(text);
+    }
+
+    public BigDecimal getTax() {
+        String text = wait.until(ExpectedConditions.visibilityOfElementLocated(taxLabel)).getText();
+        return extractAmount(text);
+    }
+
+    public BigDecimal getTotal() {
+        String text = wait.until(ExpectedConditions.visibilityOfElementLocated(totalLabel)).getText();
+        return extractAmount(text);
+    }
+
+    private BigDecimal extractAmount(String labelText) {
+        String numericPart = labelText.substring(labelText.indexOf("$") + 1).trim();
+        return new BigDecimal(numericPart).setScale(2, RoundingMode.HALF_UP);
     }
 }

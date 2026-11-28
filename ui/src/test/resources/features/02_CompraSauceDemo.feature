@@ -12,3 +12,4 @@ Feature: Flujos de compra y carrito en SauceDemo
     When Se agrega al carrito el producto de mayor precio
     Then El contador del carrito debe mostrar "2"
     When Se procede al checkout con nombre "Andrea", apellido "Chaparro" y codigo postal "150680"
+    Then Se verifica que la suma de subtotal e impuesto sea igual al total
