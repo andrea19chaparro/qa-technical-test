@@ -13,14 +13,17 @@ import org.junit.jupiter.api.Assertions;
 
 public class LoginSteps {
     private static final Logger logger = LogManager.getLogger(LoginSteps.class);
-    private LoginPage loginPage;
+    private final LoginPage loginPage;
+
+    public LoginSteps() {
+        this.loginPage = new LoginPage(DriverManager.getDriver());
+    }
 
     @Given("Se navega a la pagina de login")
     public void navegarPaginaLogin() {
         String url = ConfigReader.get("base.url");
         logger.info("Navegando a la URL: {}", url);
         DriverManager.getDriver().get(url);
-        loginPage = new LoginPage(DriverManager.getDriver());
     }
 
     @When("Se inicia sesion con las credenciales estandar")

@@ -15,13 +15,18 @@ import java.util.List;
 
 public class CompraSteps {
     private static final Logger logger = LogManager.getLogger(CompraSteps.class);
-    private InventoryPage inventoryPage;
-    private CheckoutPage checkoutPage;
-    private CartPage cartPage;
+    private final InventoryPage inventoryPage;
+    private final CheckoutPage checkoutPage;
+    private final CartPage cartPage;
+
+    public CompraSteps() {
+        this.inventoryPage = new InventoryPage(DriverManager.getDriver());
+        this.checkoutPage = new CheckoutPage(DriverManager.getDriver());
+        this.cartPage = new CartPage(DriverManager.getDriver());
+    }
 
     @When("Se ordena el catalogo por {string}")
     public void ordenarCatalogo(String criterioOrden) {
-        inventoryPage = new InventoryPage(DriverManager.getDriver());
         logger.info("Ordenando el catalogo por: {}", criterioOrden);
         inventoryPage.sortByVisibleText(criterioOrden);
 
@@ -58,8 +63,6 @@ public class CompraSteps {
 
     @When("Se procede al checkout con nombre {string}, apellido {string} y codigo postal {string}")
     public void ProcederCheckout(String nombre, String apellido, String codigoPostal) {
-        cartPage = new CartPage(DriverManager.getDriver());
-        checkoutPage = new CheckoutPage(DriverManager.getDriver());
         logger.info("Ingresando al carrito y avanzando a checkout");
         cartPage.openCart();
         cartPage.clickCheckout();
@@ -70,7 +73,6 @@ public class CompraSteps {
 
     @Then("Se verifica que la suma de subtotal e impuesto sea igual al total")
     public void verificarFormulaTotal() {
-        checkoutPage = new CheckoutPage(DriverManager.getDriver());
         BigDecimal subtotal = checkoutPage.getSubtotal();
         BigDecimal impuesto = checkoutPage.getTax();
         BigDecimal totalCalculado = subtotal.add(impuesto);
@@ -84,14 +86,12 @@ public class CompraSteps {
 
     @When("Se finaliza la compra")
     public void finalizarCompra() {
-        checkoutPage = new CheckoutPage(DriverManager.getDriver());
         logger.info("Finalizando la orden de compra");
         checkoutPage.clickFinish();
     }
 
     @Then("Se verifica el mensaje de confirmacion {string}")
     public void verificarConfirmacionCompra(String mensajeEsperado) {
-        checkoutPage = new CheckoutPage(DriverManager.getDriver());
         String mensajeActual = checkoutPage.getConfirmationMessage();
         logger.info("Verificando confirmacion de compra. Esperado: '{}' | Actual: '{}'",
                 mensajeEsperado, mensajeActual);
@@ -100,7 +100,6 @@ public class CompraSteps {
 
     @When("Se agregan {int} productos diferentes al carrito")
     public void agregarProductosDiferentes(int cantidad) {
-        inventoryPage = new InventoryPage(DriverManager.getDriver());
         logger.info("Agregando {} productos diferentes al carrito", cantidad);
         inventoryPage.addDifferentProducts(cantidad);
 
@@ -108,7 +107,6 @@ public class CompraSteps {
 
     @When("Se elimina del carrito el producto de mayor precio")
     public void elimnarProductoMayorPrecioDelCarrito() {
-        cartPage = new CartPage(DriverManager.getDriver());
         cartPage.openCart();
         double precioEliminado = cartPage.removeMostExpensiveProductFromCart();
         logger.info("Producto de mayor precio eliminado del carrito: ${}", precioEliminado);
@@ -116,8 +114,6 @@ public class CompraSteps {
 
     @When("Se intenta continuar al checkout sin completar los datos requeridos")
     public void intentarContinuarCheckoutSinDatos() {
-        cartPage = new CartPage(DriverManager.getDriver());
-        checkoutPage = new CheckoutPage(DriverManager.getDriver());
         logger.info("Haciendo clic en Checkout e intentando continuar sin llenar el formulario");
         cartPage.clickCheckout();
         checkoutPage.clickContinue();
@@ -125,7 +121,6 @@ public class CompraSteps {
 
     @Then("Se verifica el mensaje de error en checkout {string}")
     public void seVerificaElMensajeDeErrorEnCheckout(String mensajeEsperado) {
-        checkoutPage = new CheckoutPage(DriverManager.getDriver());
         String mensajeActual = checkoutPage.getErrorMessage();
         logger.info("Validando mensaje de error en checkout. Esperado: '{}' | Actual: '{}'",
                 mensajeEsperado, mensajeActual);
