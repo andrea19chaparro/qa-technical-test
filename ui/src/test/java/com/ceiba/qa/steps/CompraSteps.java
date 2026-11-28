@@ -113,4 +113,24 @@ public class CompraSteps {
         double precioEliminado = cartPage.removeMostExpensiveProductFromCart();
         logger.info("Producto de mayor precio eliminado del carrito: ${}", precioEliminado);
     }
+
+    @When("Se intenta continuar al checkout sin completar los datos requeridos")
+    public void intentarContinuarCheckoutSinDatos() {
+        cartPage = new CartPage(DriverManager.getDriver());
+        checkoutPage = new CheckoutPage(DriverManager.getDriver());
+        logger.info("Haciendo clic en Checkout e intentando continuar sin llenar el formulario");
+        cartPage.clickCheckout();
+        checkoutPage.clickContinue();
+    }
+
+    @Then("Se verifica el mensaje de error en checkout {string}")
+    public void seVerificaElMensajeDeErrorEnCheckout(String mensajeEsperado) {
+        checkoutPage = new CheckoutPage(DriverManager.getDriver());
+        String mensajeActual = checkoutPage.getErrorMessage();
+        logger.info("Validando mensaje de error en checkout. Esperado: '{}' | Actual: '{}'",
+                mensajeEsperado, mensajeActual);
+        Assertions.assertEquals(mensajeEsperado, mensajeActual);
+
+
+    }
 }

@@ -1,22 +1,24 @@
-2026-11-28 16:40:11 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 16:40:17 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 16:40:20 [INFO ] - Verificando titulo. Esperado: 'Products'  | Actual: 'Products'
-2026-11-28 16:40:22 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 16:40:26 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 16:40:29 [INFO ] - Ordenando el catalogo por: Price (low to high)
-2026-11-28 16:40:31 [INFO ] - Verificando orden ascendente de precios: [7.99, 9.99, 15.99, 15.99, 29.99, 49.99]
-2026-11-28 16:40:33 [INFO ] - Producto de menor precio agregado al carrito: $7.99
-2026-11-28 16:40:34 [INFO ] - Verificando contador del carrito. Esperado: 1 | Actual: 1
-2026-11-28 16:40:36 [INFO ] - Producto de mayor precio agregado al carrito: $49.99
-2026-11-28 16:40:37 [INFO ] - Verificando contador del carrito. Esperado: 2 | Actual: 2
-2026-11-28 16:40:38 [INFO ] - Ingresando al carrito y avanzando a checkout
-2026-11-28 16:40:39 [INFO ] - Completando datos de checkout: Andrea Chaparro - CP: 150680
-2026-11-28 16:40:40 [INFO ] - Verificando formula: Subtotal ($57.98) + Impuesto ($4.64) = Calculado ($62.62) | Pantalla ($62.62)
-2026-11-28 16:40:41 [INFO ] - Finalizando la orden de compra
-2026-11-28 16:40:42 [INFO ] - Verificando confirmacion de compra. Esperado: 'Thank you for your order!' | Actual: 'Thank you for your order!'
-2026-11-28 16:40:44 [INFO ] - Navegando a la URL: https://www.saucedemo.com
-2026-11-28 16:40:48 [INFO ] - Iniciando sesion con el usuario: standard_user
-2026-11-28 16:40:50 [INFO ] - Agregando 3 productos diferentes al carrito
-2026-11-28 16:40:51 [INFO ] - Verificando contador del carrito. Esperado: 3 | Actual: 3
-2026-11-28 16:40:53 [INFO ] - Producto de mayor precio eliminado del carrito: $29.99
-2026-11-28 16:40:54 [INFO ] - Verificando contador del carrito. Esperado: 2 | Actual: 2
+2026-11-28 17:26:27 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 17:26:33 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 17:26:35 [INFO ] - Verificando titulo. Esperado: 'Products'  | Actual: 'Products'
+2026-11-28 17:26:37 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 17:26:40 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 17:26:42 [INFO ] - Ordenando el catalogo por: Price (low to high)
+2026-11-28 17:26:43 [INFO ] - Verificando orden ascendente de precios: [7.99, 9.99, 15.99, 15.99, 29.99, 49.99]
+2026-11-28 17:26:44 [INFO ] - Producto de menor precio agregado al carrito: $7.99
+2026-11-28 17:26:46 [INFO ] - Verificando contador del carrito. Esperado: 1 | Actual: 1
+2026-11-28 17:26:48 [INFO ] - Producto de mayor precio agregado al carrito: $49.99
+2026-11-28 17:26:49 [INFO ] - Verificando contador del carrito. Esperado: 2 | Actual: 2
+2026-11-28 17:26:50 [INFO ] - Ingresando al carrito y avanzando a checkout
+2026-11-28 17:26:50 [INFO ] - Completando datos de checkout: Andrea Chaparro - CP: 150680
+2026-11-28 17:26:51 [INFO ] - Verificando formula: Subtotal ($57.98) + Impuesto ($4.64) = Calculado ($62.62) | Pantalla ($62.62)
+2026-11-28 17:26:52 [INFO ] - Finalizando la orden de compra
+2026-11-28 17:26:52 [INFO ] - Verificando confirmacion de compra. Esperado: 'Thank you for your order!' | Actual: 'Thank you for your order!'
+2026-11-28 17:26:54 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-28 17:26:58 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-28 17:27:00 [INFO ] - Agregando 3 productos diferentes al carrito
+2026-11-28 17:27:02 [INFO ] - Verificando contador del carrito. Esperado: 3 | Actual: 3
+2026-11-28 17:27:03 [INFO ] - Producto de mayor precio eliminado del carrito: $29.99
+2026-11-28 17:27:05 [INFO ] - Verificando contador del carrito. Esperado: 2 | Actual: 2
+2026-11-28 17:27:05 [INFO ] - Haciendo clic en Checkout e intentando continuar sin llenar el formulario
+2026-11-28 17:27:06 [INFO ] - Validando mensaje de error en checkout. Esperado: 'Error: First Name is required' | Actual: 'Error: First Name is required'

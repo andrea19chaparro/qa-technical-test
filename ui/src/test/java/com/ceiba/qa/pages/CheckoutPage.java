@@ -29,6 +29,9 @@ public class CheckoutPage {
     private By finishButton = By.id("finish");
     private By confirmationHeader = By.className("complete-header");
 
+    // Localizador de mensaje de error en formulario de checkout
+    private By errorMessageLabel = By.cssSelector("[data-test='error']");
+
     //Constructor para driver y wait
     public CheckoutPage(WebDriver driver) {
         this.driver = driver;
@@ -71,5 +74,9 @@ public class CheckoutPage {
 
     public String getConfirmationMessage() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(confirmationHeader)).getText().trim();
+    }
+
+    public String getErrorMessage() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(errorMessageLabel)).getText().trim();
     }
 }
