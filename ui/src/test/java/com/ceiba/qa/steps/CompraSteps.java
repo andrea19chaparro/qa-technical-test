@@ -41,6 +41,15 @@ public class CompraSteps {
         }
     }
 
+    @Then("Se verifica que los productos esten ordenados de mayor a mayor menor")
+    public void verificarOrdenMayorMenor() {
+        List<Double> precios = inventoryPage.getAllProductPrices();
+        logger.info("Verificando orden descendente de precios: {}", precios);
+        for (int i = 0; i < precios.size() - 1; i++) {
+            Assertions.assertTrue(precios.get(i) >= precios.get(i + 1), "El catalogo no esta ordenado descendente: " + precios.get(i) + " < " + precios.get(i + 1));
+        }
+    }
+
     @When("Se agrega al carrito el producto de menor precio")
     public void agregarProductoMenorPrecio() {
         double precioMenor = inventoryPage.addCheapestProduct();

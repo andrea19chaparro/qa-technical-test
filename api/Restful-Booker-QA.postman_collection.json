@@ -34,7 +34,7 @@
               "    pm.expect(jsonData).to.not.have.property(\"reason\");\r",
               "});\r",
               "//4. Guardar token para las siguientes peticiones\r",
-              "pm.collectionVariables.set(\"token\", jsonData.token);"
+              "pm.environment.set(\"token\", jsonData.token);"
             ],
             "type": "text/javascript",
             "packages": {},
@@ -109,7 +109,7 @@
               "    pm.expect(jsonData.booking.bookingdates.checkout).to.eql(\"2026-12-05\");\r",
               "});\r",
               "\r",
-              "pm.collectionVariables.set(\"bookingid\", jsonData.bookingid);\r",
+              "pm.environment.set(\"bookingid\", jsonData.bookingid);\r",
               ""
             ],
             "type": "text/javascript",
@@ -502,20 +502,6 @@
           ""
         ]
       }
-    }
-  ],
-  "variable": [
-    {
-      "key": "base_url",
-      "value": ""
-    },
-    {
-      "key": "token",
-      "value": ""
-    },
-    {
-      "key": "bookingid",
-      "value": ""
     }
   ]
 }

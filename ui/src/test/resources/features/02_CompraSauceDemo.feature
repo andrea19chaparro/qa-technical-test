@@ -7,6 +7,8 @@ Feature: Flujos de compra y carrito en SauceDemo
   Scenario: Seleccion dinamica por precio y validacion de compra
     When Se ordena el catalogo por "Price (low to high)"
     Then Se verifica que los productos esten ordenados de menor a mayor precio
+    #When Se ordena el catalogo por "Price (high to low)"
+    #Then Se verifica que los productos esten ordenados de mayor a mayor menor
     When Se agrega al carrito el producto de menor precio
     Then El contador del carrito debe mostrar "1"
     When Se agrega al carrito el producto de mayor precio
