@@ -1,0 +1,24 @@
+2026-11-30 10:11:35 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-30 10:11:37 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-30 10:11:40 [INFO ] - Verificando titulo. Esperado: 'Products'  | Actual: 'Products'
+2026-11-30 10:11:42 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-30 10:11:45 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-30 10:11:48 [INFO ] - Ordenando el catalogo por: Price (low to high)
+2026-11-30 10:11:50 [INFO ] - Verificando orden ascendente de precios: [7.99, 9.99, 15.99, 15.99, 29.99, 49.99]
+2026-11-30 10:11:51 [INFO ] - Producto de menor precio agregado al carrito: $7.99
+2026-11-30 10:11:53 [INFO ] - Verificando contador del carrito. Esperado: 1 | Actual: 1
+2026-11-30 10:11:55 [INFO ] - Producto de mayor precio agregado al carrito: $49.99
+2026-11-30 10:11:56 [INFO ] - Verificando contador del carrito. Esperado: 2 | Actual: 2
+2026-11-30 10:11:57 [INFO ] - Ingresando al carrito y avanzando a checkout
+2026-11-30 10:11:58 [INFO ] - Completando datos de checkout: Andrea Chaparro - CP: 150680
+2026-11-30 10:11:59 [INFO ] - Verificando formula: Subtotal ($57.98) + Impuesto ($4.64) = Calculado ($62.62) | Pantalla ($62.62)
+2026-11-30 10:11:59 [INFO ] - Finalizando la orden de compra
+2026-11-30 10:12:00 [INFO ] - Verificando confirmacion de compra. Esperado: 'Thank you for your order!' | Actual: 'Thank you for your order!'
+2026-11-30 10:12:03 [INFO ] - Navegando a la URL: https://www.saucedemo.com
+2026-11-30 10:12:06 [INFO ] - Iniciando sesion con el usuario: standard_user
+2026-11-30 10:12:09 [INFO ] - Agregando 3 productos diferentes al carrito
+2026-11-30 10:12:12 [INFO ] - Verificando contador del carrito. Esperado: 3 | Actual: 3
+2026-11-30 10:12:14 [INFO ] - Producto de mayor precio eliminado del carrito: $29.99
+2026-11-30 10:12:16 [INFO ] - Verificando contador del carrito. Esperado: 2 | Actual: 2
+2026-11-30 10:12:17 [INFO ] - Haciendo clic en Checkout e intentando continuar sin llenar el formulario
+2026-11-30 10:12:17 [INFO ] - Validando mensaje de error en checkout. Esperado: 'Error: First Name is required' | Actual: 'Error: First Name is required'
