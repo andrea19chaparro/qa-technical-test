@@ -62,8 +62,10 @@ trazables.
 * **Pruebas basadas en la experiencia (Predicción de errores y pruebas exploratorias):** Evaluación del comportamiento
   del sistema ante escenarios negativos como entradas inválidas, vacías, nulas o consultas a recursos inexistentes (
   `404 Not Found`).
-* **Pruebas de Humo (*Smoke Testing*):** Ejecución rápida de los flujos principales y de mayor riesgo del negocio para
-  validar la estabilidad básica del sistema antes de pruebas más profundas.
+* **Pruebas de Humo (*Smoke Testing*):** Enfoque de ejecución rápida dentro de las pruebas funcionales (verificación
+  inicial *smoke/sanity*, más que un tipo de prueba independiente según CTFL v4.0), utilizado para validar los flujos
+  principales y de mayor riesgo del negocio y confirmar la estabilidad básica del sistema antes de pruebas más
+  profundas.
 * **Pruebas de Regresión Automatizadas:** Suite estructurada para garantizar que los flujos críticos puedan reejecutarse
   de manera limpia e independiente sin degradación funcional.
 * **Pruebas de Confirmación (*Re-testing*):** Pruebas planificadas para ejecutarse en caso de que se corrija algún bug
@@ -111,13 +113,15 @@ Siguiendo el principio **ISTQB de Pruebas Basadas en el Riesgo**, el orden de ej
 ## 6. Herramientas Seleccionadas y Justificación
 
 * **Java + Selenium WebDriver + Cucumber (BDD) + Page Object Model (POM):**
-    * *Justificación:* Permite aplicar Desarrollo Guiado por Comportamiento (BDD) mediante archivos `.feature` en
-      Gherkin fáciles de leer tanto para negocio como para QA, mientras que POM **separa** los localizadores e
-      interacciones web (`pages/`) de la lógica de las pruebas (`steps/`), facilitando la reutilización y el
-      mantenimiento del código. Se complementa con `config.properties` (para guardar la URL y credenciales fuera del
-      código), `log4j2.xml` (para el registro detallado de logs) y un método `@AfterStep` en `Hooks` que toma
-      automáticamente una captura de pantalla después de cada paso y la adjunta directamente al reporte HTML de Cucumber
-      para tener evidencia visual completa de toda la ejecución.
+    * *Justificación:* Permite aplicar Desarrollo Guiado por el Comportamiento (DGC / BDD) con formato
+      `Given/When/Then` (práctica de prueba temprana / desplazamiento a la izquierda *Shift-Left*) mediante archivos
+      `.feature` en Gherkin fáciles de leer tanto para negocio como para QA, mientras que POM **separa** los
+      localizadores e interacciones web (`pages/`) de la lógica de las pruebas (`steps/`), facilitando la reutilización
+      y el mantenimiento del código. Se complementa con `config.properties` (para guardar la URL y credenciales fuera
+      del código), `log4j2.xml` (para el registro detallado de logs) y un método `@AfterStep` en `Hooks` que permitirá
+      tomar automáticamente una captura de pantalla después de cada paso y la adjunta directamente al reporte HTML de
+      Cucumber para tener evidencia visual completa de toda la ejecución.
+
 * **Postman (Aserciones en JavaScript + Environment):**
     * *Justificación:* Facilita la validación rápida y encadenada de servicios REST mediante variables de entorno (
       `environment.json`), permitiendo verificar códigos de estado, estructura JSON, datos enviados vs. recibidos y
@@ -159,9 +163,9 @@ La estrategia técnica de implementación se fundamentará en cinco pilares clar
 
 ### Criterios de Entrada
 
-* Disponibilidad y conectividad estable hacia `https://saucedemo.com` y
+* Disponibilidad y conectividad estable hacia `https://www.saucedemo.com` y
   `https://restful-booker.herokuapp.com/apidoc/`.
-* Credenciales de prueba válidas **disponibles** (`standard_user`).
+* Credenciales de prueba válidas disponibles (`standard_user`).
 * Entorno de ejecución listo (Java JDK, Maven, Google Chrome y Postman) con dependencias compilando sin errores.
 
 ### Criterios de Salida
